@@ -1,6 +1,6 @@
 #!/bin/bash
 # 部署运维
-# 用法: ./deploy.sh {status|logs|rebuild|url}
+# 用法: ./deploy-check.sh {status|logs|rebuild|url}
 set -e
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
