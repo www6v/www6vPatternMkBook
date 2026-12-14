@@ -1,0 +1,16 @@
+[book]
+authors = ["wangwei"]
+language = "zh-CN"
+src = "src"
+title = "PatternMkBook"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+mathjax-support = true
+git-repository-url = "https://github.com/yourname/PatternMkBook"
