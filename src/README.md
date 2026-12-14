@@ -28,6 +28,23 @@ mdbook serve   # 本地预览，带热重载
 mdbook build   # 构建静态站点到 book/
 ```
 
+## 命令速查
+
+| 脚本 | 用途 |
+| ---- | ---- |
+| `./book.sh {start\|stop\|restart\|status}` | 本地开发服务器 |
+| `./publish.sh "提交信息"` | 一键发布：生成目录 → 构建校验 → 提交 → 推送 → 等待 CI 部署完成 |
+| `./publish.sh --dry-run` | 只做目录生成与构建校验，不提交不推送 |
+| `./deploy.sh status` | 查看最近几次部署记录 |
+| `./deploy.sh logs` | 查看最近一次失败的详细日志 |
+| `./deploy.sh rebuild` | 不改代码，手动重新触发一次部署 |
+| `./deploy.sh url` | 打印线上地址 |
+| `./newpage.sh "路径" "标题"` | 新建文章/章节并自动登记到目录 |
+
+线上地址：<https://www6v.github.io/www6vPatternMkBook/>
+
+推送 `master` 后 GitHub Actions 会自动构建并部署到 GitHub Pages，约 30 秒生效。
+
 ## 目录结构
 
 ```text
