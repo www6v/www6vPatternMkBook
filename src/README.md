@@ -1,14 +1,16 @@
 # PatternMkBook
 
-欢迎使用 **PatternMkBook**，这是一个基于 [mdBook](https://rust-lang.github.io/mdBook/) 的设计模式文档项目，共 3 章 9 篇。
+Agent 工程知识库 —— 基于 [mdBook](https://rust-lang.github.io/mdBook/) 构建，覆盖 **Harness（执行框架）**、**Context（上下文工程）** 与 **Governance（评估治理）** 三大板块。
 
-## 目录
+## 内容概览
 
-| 章节 | 内容 | 文章 |
-| ---- | ---- | ---- |
-| 第一章 | 创建型模式 | [1.1 工厂方法](chapter_1/1_1_factory-method.md) · [1.2 建造者](chapter_1/1_2_builder.md) · [1.3 单例](chapter_1/1_3_singleton.md) |
-| 第二章 | 结构型模式 | [2.1 适配器](chapter_2/2_1_adapter.md) · [2.2 装饰器](chapter_2/2_2_decorator.md) · [2.3 外观](chapter_2/2_3_facade.md) |
-| 第三章 | 行为型模式 | [3.1 策略](chapter_3/3_1_strategy.md) · [3.2 观察者](chapter_3/3_2_observer.md) · [3.3 状态](chapter_3/3_3_state.md) |
+| 板块 | 主题 | 主要内容 |
+| ---- | ---- | -------- |
+| **Harness** | 围绕 LLM 的工程基础设施 | Agent Loop、工具调用（Function Call → MCP → CLI）、长程任务稳定性、Loop Engineering、Plan 原理 |
+| **Context** | 上下文的组织与供给 | Context Engineering、Agent Memory、Skill 路由与命中率、RAG 全家桶（Pattern / Agentic / KG / Multimodal） |
+| **Governance** | 质量与评估 | LLM-as-Judge 的原理、范式、偏差类型与工业实践 |
+
+`20.Orch`（多 Agent 编排）与 `30.runtime`（运行时与沙箱）目录已建立，内容待补充。
 
 ## 快速开始
 
@@ -32,17 +34,24 @@ mdbook build   # 构建静态站点到 book/
 .
 ├── book.toml          # 项目配置
 ├── book.sh            # 启动/停止脚本
+├── theme/             # 自定义资源（mermaid 渲染）
+├── tools/
+│   └── gen_summary.py # 依据 src/ 目录树生成 SUMMARY.md
 └── src
-    ├── SUMMARY.md     # 章节目录（新增章节必须在此登记）
+    ├── SUMMARY.md     # 目录（由 tools/gen_summary.py 生成）
     ├── README.md      # 首页
-    ├── chapter_1/     # 创建型模式
-    ├── chapter_2/     # 结构型模式
-    └── chapter_3/     # 行为型模式
+    ├── 0.Harness/     # Harness core
+    ├── 10.Context/    # Context
+    ├── 20.Orch/       # 多 Agent 编排（待补充）
+    ├── 30.runtime/    # 运行时（待补充）
+    └── 50. Governance/# Governance
 ```
 
 ## 写作提示
 
-- 新增文章时在对应章节目录下建 `.md` 文件，并同步更新 `src/SUMMARY.md`，否则不会被渲染。
-- 代码块用三个反引号包裹并标注语言，mdBook 会自动高亮。
-- 代码示例使用 TypeScript；`mathjax-support` 已开启，行内公式写作 `$E = mc^2$`。
+- **目录**：`SUMMARY.md` 由 `tools/gen_summary.py` 依据 `src/` 目录树自动生成。新增文章后运行 `python3 tools/gen_summary.py` 即可，不要手工编辑。
+- **章节页**：每个目录用 `_index.md` 作为该节首页，frontmatter 中的 `title` 优先作为侧边栏标题，其次取正文首个 `#` 标题。
+- **隐藏页面**：frontmatter 中设置 `bookHidden: true` 的页面不会出现在目录中，但文件保留。
+- **图表**：使用 ` ```mermaid ` 围栏代码块，页面加载时由 Mermaid 渲染为矢量图。
+- **公式**：已开启 `mathjax-support`，行内公式写作 `$E = mc^2$`。
 - 本地修改 `src/` 下文件后浏览器自动热重载。
