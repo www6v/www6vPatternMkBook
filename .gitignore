@@ -1,3 +1,4 @@
 /book
 /mdbook.log
 /.mdbook.pid
+.DS_Store
