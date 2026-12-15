@@ -14,18 +14,6 @@ from collections import Counter
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 
-# section pages we have to create:  dir -> (title, weight)
-NEW_INDEX = {
-    "0.Harness/long-terms":           ("Long Terms", 20),
-    "10.Context":                      ("Context", 10),
-    "10.Context/0.context enginering": ("Context Engineering", 5),
-    "10.Context/10.skill":             ("Skill", 10),
-    "10.Context/10.skill/route":       ("Route", 10),
-    "50. Governance":                  ("Governance", 50),
-    "50. Governance/eval":             ("Eval", 10),
-    "50. Governance/eval/LLL-as-judge/llm-as-judge---openclaw/figures": ("Figures", 10),
-}
-
 # placeholder / typo titles -> corrected
 TITLE_FIX = {
     "0.Harness/tools":                      "Tools",
@@ -170,9 +158,24 @@ def section_body(title, kids):
     return "\n".join(lines)
 
 
-def render(entries, lines, depth=0):
+def pretty_dir(name):
+    """目录名 -> 展示用标题：去掉数字前缀，替换分隔符。"""
+    name = re.sub(r"^\d+[.\-_]\s*", "", name)
+    name = name.replace("_", " ").strip()
+    return name
+
+
+def render(entries, lines, depth=0, top=False):
     counts = Counter(e["title"] for e in entries)
     for e in entries:
+        if e["kind"] == "dir" and not e["has_idx"]:
+            # 没有索引页的目录：不新建文件。
+            # 顶层用 mdBook 的 part 标题保留分组，中间层把子项提升到上一层。
+            if top:
+                lines.append(f"# {pretty_dir(e['name'])}")
+                lines.append("")
+            render(e["children"], lines, depth)
+            continue
         label = e["title"]
         if counts[label] > 1:                  # disambiguate duplicate siblings
             h1 = e.get("h1")
@@ -190,40 +193,35 @@ def render(entries, lines, depth=0):
 
 def main():
     top = collect(ROOT)
-    created, filled, fixed = [], [], []
+    filled, fixed = [], []
 
     def walk(entries):
         for e in entries:
             if e["kind"] != "dir":
                 continue
-            idx = os.path.join(e["path"], "_index.md")
             if not e["has_idx"]:
-                title, weight = NEW_INDEX.get(e["rel"], (e["title"], None))
-                e["title"], e["weight"] = title, weight
-                write_index(idx, title, weight,
-                            section_body(title, [c["title"] for c in e["children"]]))
-                created.append(e["rel"])
-            else:
-                title = TITLE_FIX.get(e["rel"], e["title"])
-                if title != e["title"]:         # placeholder title -> corrected
-                    write_index(idx, title, e["weight"],
-                                section_body(title, [c["title"] for c in e["children"]]), e["fm"])
-                    e["title"] = title
-                    fixed.append(e["rel"])
-                elif not e["body"].strip():     # blank section page -> give it a body
-                    write_index(idx, e["title"], e["weight"],
-                                section_body(e["title"], [c["title"] for c in e["children"]]), e["fm"])
-                    filled.append(e["rel"])
+                continue                         # 不自动创建 section 页面
+            idx = os.path.join(e["path"], "_index.md")
+            title = TITLE_FIX.get(e["rel"], e["title"])
+            if title != e["title"]:              # placeholder title -> corrected
+                write_index(idx, title, e["weight"],
+                            section_body(title, [c["title"] for c in e["children"]]), e["fm"])
+                e["title"] = title
+                fixed.append(e["rel"])
+            elif not e["body"].strip():          # blank section page -> give it a body
+                write_index(idx, e["title"], e["weight"],
+                            section_body(e["title"], [c["title"] for c in e["children"]]), e["fm"])
+                filled.append(e["rel"])
             walk(e["children"])
 
     walk(top)
 
     lines = ["# Summary", "", "- [首页](README.md)", ""]
-    render(top, lines, 0)
+    render(top, lines, 0, top=True)
     lines.append("")
     open(os.path.join(ROOT, "SUMMARY.md"), "w", encoding="utf-8").write("\n".join(lines))
 
-    for label, items in (("新建 section 页面", created), ("修正标题", fixed), ("补充正文", filled)):
+    for label, items in (("修正标题", fixed), ("补充正文", filled)):
         print(f"{label}: {len(items)}")
         for c in items:
             print("   ", c)

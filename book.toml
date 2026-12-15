@@ -16,3 +16,7 @@ mathjax-support = true
 git-repository-url = "https://github.com/www6v/www6vPatternMkBook"
 edit-url-template = "https://github.com/www6v/www6vPatternMkBook/edit/master/{path}"
 additional-js = ["theme/mermaid.min.js", "theme/mermaid-init.js"]
+additional-css = ["theme/custom.css"]
+
+[preprocessor.strip-frontmatter]
+command = "python3 tools/strip_frontmatter.py"

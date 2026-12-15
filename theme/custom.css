@@ -1,0 +1,8 @@
+/* mdBook 会自动给侧边栏的每个章节加编号（1. / 2.1. / 2.1.1. …），
+   0.5.4 没有提供关闭该编号的配置项。
+   编号渲染成独立的 <strong aria-hidden="true">N.</strong>，
+   这里直接隐藏，正文标题不受影响。 */
+
+.sidebar strong[aria-hidden="true"] {
+    display: none;
+}

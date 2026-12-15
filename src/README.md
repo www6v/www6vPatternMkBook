@@ -67,8 +67,10 @@ mdbook build   # 构建静态站点到 book/
 ## 写作提示
 
 - **目录**：`SUMMARY.md` 由 `tools/gen_summary.py` 依据 `src/` 目录树自动生成。新增文章后运行 `python3 tools/gen_summary.py` 即可，不要手工编辑。
-- **章节页**：每个目录用 `_index.md` 作为该节首页，frontmatter 中的 `title` 优先作为侧边栏标题，其次取正文首个 `#` 标题。
+- **章节页**：每个目录用 `_index.md` 作为该节首页，frontmatter 中的 `title` 优先作为侧边栏标题，其次取正文首个 `#` 标题。脚本不会自动创建 `_index.md`；目录没有索引页时，其子项会提升到上一层显示。
+- **frontmatter**：源文件保留 YAML frontmatter（`title`、`weight`、`bookHidden` 等），构建时由 `tools/strip_frontmatter.py` 预处理器剥离 —— mdBook 0.5 本身不解析 frontmatter。
 - **隐藏页面**：frontmatter 中设置 `bookHidden: true` 的页面不会出现在目录中，但文件保留。
 - **图表**：使用 ` ```mermaid ` 围栏代码块，页面加载时由 Mermaid 渲染为矢量图。
 - **公式**：已开启 `mathjax-support`，行内公式写作 `$E = mc^2$`。
+- **侧边栏编号**：mdBook 自动给章节加编号（1. / 2.1. …），0.5.4 无内置开关，由 `theme/custom.css` 隐藏。
 - 本地修改 `src/` 下文件后浏览器自动热重载。
