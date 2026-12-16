@@ -191,6 +191,19 @@ def render(entries, lines, depth=0, top=False):
             render(e["children"], lines, depth + 1)
 
 
+def chapter_map(lines):
+    """SUMMARY 行 -> {键: 原始行}。键用链接路径 / 分卷标题，便于忽略缩进差异。"""
+    out = {}
+    for l in lines:
+        s = l.strip()
+        m = re.match(r"^- \[.*?\]\((.*?)\)$", s)
+        if m:
+            out[m.group(1)] = s
+        elif s.startswith("# "):
+            out["part:" + s[2:].strip()] = s
+    return out
+
+
 def main():
     top = collect(ROOT)
     filled, fixed = [], []
@@ -219,7 +232,29 @@ def main():
     lines = ["# Summary", "", "- [首页](README.md)", ""]
     render(top, lines, 0, top=True)
     lines.append("")
-    open(os.path.join(ROOT, "SUMMARY.md"), "w", encoding="utf-8").write("\n".join(lines))
+    path = os.path.join(ROOT, "SUMMARY.md")
+    new = "\n".join(lines)
+    try:
+        old = open(path, encoding="utf-8").read()
+    except OSError:
+        old = ""
+    n_chapters = sum(1 for l in lines if l.lstrip().startswith("- ["))
+
+    # 内容没变就不写文件：避免 mtime 变化触发 mdbook serve 的无谓重建
+    if old == new:
+        print(f"SUMMARY.md 无变化（{n_chapters} 个章节）")
+    else:
+        open(path, "w", encoding="utf-8").write(new)
+        old_map, new_map = chapter_map(old.splitlines()), chapter_map(lines)
+        # 忽略缩进变化：改名/升降级的条目不算新增或删除
+        removed = [v for k, v in old_map.items() if k not in new_map]
+        added = [v for k, v in new_map.items() if k not in old_map]
+        print(f"SUMMARY.md 已更新（{n_chapters} 个章节）")
+        for tag, items in (("-", removed), ("+", added)):
+            for l in items[:20]:
+                print(f"  {tag} {l}")
+            if len(items) > 20:
+                print(f"  {tag} ...（共 {len(items)} 条）")
 
     for label, items in (("修正标题", fixed), ("补充正文", filled)):
         print(f"{label}: {len(items)}")

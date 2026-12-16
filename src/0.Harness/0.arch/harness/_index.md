@@ -1,4 +1,6 @@
-# Harness 工程深潜：从 Agent Loop 到生产级架构的实战拆解——OpenClaw vs Claude Code vs Hermes Agent
+# Harness 工程深潜
+
+## 从 Agent Loop 到生产级架构的实战拆解——OpenClaw vs Claude Code vs Hermes Agent
 
 > 写在前面的话：本文不是概念科普，而是从源码和工程实践出发，拆解"Harness"到底是什么、怎么实现的、有哪些坑。以 **OpenClaw**、**Claude Code** 和 **Hermes Agent** 三个典型实现为案例，穿插通用设计模式。
 

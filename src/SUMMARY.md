@@ -3,8 +3,9 @@
 - [首页](README.md)
 
 - [Harness core](0.Harness/_index.md)
-  - [Harness 范式（A1）](0.Harness/0.arch/harness%20范式/_index.md)
-  - [Harness 工程深潜：从 Agent Loop 到生产级架构的实战拆解——OpenClaw vs Claude Code vs Hermes Agent](0.Harness/0.arch/harness/_index.md)
+  - [arch](0.Harness/0.arch/_index.md)
+    - [Harness 范式（A1）](0.Harness/0.arch/harness%20范式/_index.md)
+    - [Harness 工程深潜](0.Harness/0.arch/harness/_index.md)
   - [Agent 是如何做 Plan 的：从原理到实现](0.Harness/Plan/agent-planning-principles-to-implementation.md)
   - [长程任务](0.Harness/long-terms/long-process/_index.md)
     - [Claude Code 长程任务稳定性](0.Harness/long-terms/long-process/Claude%20code/claude-code-long-running-stability.md)
