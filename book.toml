@@ -18,5 +18,13 @@ edit-url-template = "https://github.com/www6v/www6vPatternMkBook/edit/master/{pa
 additional-js = ["theme/mermaid.min.js", "theme/mermaid-init.js"]
 additional-css = ["theme/custom.css"]
 
+# 侧边栏默认折叠：enable=true 开启折叠，level 控制展开到的层级
+#   level = 0 → 只显示顶层章节，其余全部折叠
+#   level = 1 → 展开第一层子项，更深的折叠
+# 当前页所在的路径会自动展开，不受此设置影响。
+[output.html.fold]
+enable = true
+level = 0
+
 [preprocessor.strip-frontmatter]
 command = "python3 tools/strip_frontmatter.py"
