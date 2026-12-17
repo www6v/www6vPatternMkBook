@@ -1,5 +1,5 @@
 ---
-title:  (实战)多模态 RAG
+title: (实战)多模态 RAG
 date: 2023-03-14 13:55:59
 weight: 2
 tags:

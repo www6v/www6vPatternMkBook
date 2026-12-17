@@ -1,5 +1,5 @@
 ---
-title:  (Survey)多模态 RAG + 
+title: (Survey)多模态 RAG
 date: 2023-03-14 13:55:59
 weight: 1
 tags:

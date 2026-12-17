@@ -10,7 +10,13 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$DIR"
 
 MDBOOK="$(command -v mdbook || echo "$HOME/.cargo/bin/mdbook")"
+SUMMARY_TOOL="$(command -v mdbook-summary-tools || echo "$HOME/.cargo/bin/mdbook-summary-tools")"
 URL="https://www6v.github.io/www6vPatternMkBook/"
+
+if [ ! -x "$SUMMARY_TOOL" ]; then
+    echo "错误：找不到 mdbook-summary-tools，请先执行 cargo install mdbook-summary-tools" >&2
+    exit 1
+fi
 
 DRY=0
 if [ "$1" = "--dry-run" ]; then
@@ -21,7 +27,7 @@ MSG="${1:-docs: 更新内容}"
 
 if [ -n "$(git status --porcelain)" ]; then
     echo "==> 1/5 生成目录"
-    python3 tools/gen_summary.py
+    "$SUMMARY_TOOL" --book . --config tools/summary-tools.toml generate
 
     echo "==> 2/5 本地构建校验"
     "$MDBOOK" build

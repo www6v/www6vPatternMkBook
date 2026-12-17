@@ -1,5 +1,5 @@
 ---
-title: (原理|实战)Agentic RAG +
+title: (原理|实战)Agentic RAG
 date: 2023-06-25 10:39:17
 weight: 1
 tags:

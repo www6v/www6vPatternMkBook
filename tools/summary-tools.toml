@@ -1,0 +1,25 @@
+# mdbook-summary-tools 配置
+#
+# mdBook 0.5 不接受 book.toml 里的 [tool.*] 段，所以配置单独放在这里：
+#   生成目录: mdbook-summary-tools --book . --config tools/summary-tools.toml generate
+#   校验目录: mdbook-summary-tools --book . --config tools/summary-tools.toml check --diff
+#
+# 规则说明：
+#   index-names   目录的入口页；本仓库统一用 _index.md
+#   title-source  标题来源优先级：frontmatter title -> 一级标题 -> 文件名
+#   exclude       不进入目录的路径（相对 src/，glob 语法）
+#   homepage      书的首页单独登记，否则根目录 README.md 会被当成普通章节
+
+[book]
+src = "src"
+
+[tool.mdbook-summary-tools]
+summary-path = "SUMMARY.md"
+index-names = ["_index.md", "README.md", "index.md"]
+title-source = ["frontmatter", "h1", "filename"]
+ignore-hidden = true
+exclude = ["**/images/**", "10.Context/1.memory/other/**"]
+
+[tool.mdbook-summary-tools.homepage]
+title = "首页"
+path = "README.md"

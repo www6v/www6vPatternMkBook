@@ -47,5 +47,9 @@ EOF
 
 echo "已创建: $FILE"
 
-python3 tools/gen_summary.py
+if ! command -v mdbook-summary-tools >/dev/null 2>&1; then
+    echo "错误：找不到 mdbook-summary-tools，请先执行 cargo install mdbook-summary-tools" >&2
+    exit 1
+fi
+mdbook-summary-tools --book . --config tools/summary-tools.toml generate
 echo "目录已更新"

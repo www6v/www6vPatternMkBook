@@ -40,6 +40,7 @@ mdbook build   # 构建静态站点到 book/
 | `./deploy-check.sh rebuild` | 不改代码，手动重新触发一次部署 |
 | `./deploy-check.sh url` | 打印线上地址 |
 | `./newpage.sh "路径" "标题"` | 新建文章/章节并自动登记到目录 |
+| `mdbook-summary-tools --book . --config tools/summary-tools.toml generate` | 重新生成 `SUMMARY.md`（或 `check --diff` 校验是否过期） |
 
 线上地址：<https://www6v.github.io/www6vPatternMkBook/>
 
@@ -53,9 +54,10 @@ mdbook build   # 构建静态站点到 book/
 ├── book.sh            # 启动/停止脚本
 ├── theme/             # 自定义资源（mermaid 渲染）
 ├── tools/
-│   └── gen_summary.py # 依据 src/ 目录树生成 SUMMARY.md
+│   ├── gen_summary.py      # 旧版生成器（保留备用，勿与新版混用）
+│   └── summary-tools.toml  # mdbook-summary-tools 配置
 └── src
-    ├── SUMMARY.md     # 目录（由 tools/gen_summary.py 生成）
+    ├── SUMMARY.md     # 目录（由 mdbook-summary-tools 生成）
     ├── README.md      # 首页
     ├── 0.Harness/     # Harness core
     ├── 10.Context/    # Context
@@ -66,10 +68,10 @@ mdbook build   # 构建静态站点到 book/
 
 ## 写作提示
 
-- **目录**：`SUMMARY.md` 由 `tools/gen_summary.py` 依据 `src/` 目录树自动生成。新增文章后运行 `python3 tools/gen_summary.py` 即可，不要手工编辑。
-- **章节页**：每个目录用 `_index.md` 作为该节首页，frontmatter 中的 `title` 优先作为侧边栏标题，其次取正文首个 `#` 标题。脚本不会自动创建 `_index.md`；目录没有索引页时，其子项会提升到上一层显示。
+- **目录**：`SUMMARY.md` 由 `mdbook-summary-tools` 依据 `src/` 目录树生成。新增文章后运行 `mdbook-summary-tools --book . --config tools/summary-tools.toml generate`（或 `./newpage.sh`）即可，不要手工编辑。首次使用先安装：`cargo install mdbook-summary-tools`。旧版 `tools/gen_summary.py` 保留备用，不要与新版同时使用。
+- **章节页**：每个目录都要有 `_index.md`，否则**该目录及其全部内容都不会出现在目录里**（工具按目录递归，只把含索引文件的目录当作章节）。侧边栏标题取 frontmatter 的 `title`，其次正文首个 `#` 标题，最后文件名。
 - **frontmatter**：源文件保留 YAML frontmatter（`title`、`weight`、`bookHidden` 等），构建时由 `tools/strip_frontmatter.py` 预处理器剥离 —— mdBook 0.5 本身不解析 frontmatter。
-- **隐藏页面**：frontmatter 中设置 `bookHidden: true` 的页面不会出现在目录中，但文件保留。
+- **隐藏页面**：`mdbook-summary-tools` 不识别 `bookHidden`。`10.Context/1.memory/other/` 的草稿通过在 `tools/summary-tools.toml` 的 `exclude` 里排除；新增隐藏目录时请同步加排除规则。
 - **图表**：使用 ` ```mermaid ` 围栏代码块，页面加载时由 Mermaid 渲染为矢量图。
 - **公式**：已开启 `mathjax-support`，行内公式写作 `$E = mc^2$`。
 - **侧边栏编号**：mdBook 自动给章节加编号（1. / 2.1. …），0.5.4 无内置开关，由 `theme/custom.css` 隐藏。
