@@ -6,3 +6,10 @@
 .sidebar strong[aria-hidden="true"] {
     display: none;
 }
+
+/* 侧边栏目录节点加粗（只作用于目录链接，不影响正文标题）。
+   仅加粗“含子条目的分组节点”（目录/章节），文章叶子节点保持常规字重。
+   600 为半粗；想要更重可改成 700。 */
+.sidebar li.chapter-item:has(> ol.section) > .chapter-link-wrapper > a {
+    font-weight: 600;
+}
