@@ -1,3 +1,7 @@
+---
+title: 长程任务运行机制深度对比
+---
+
 # Ralph Loop、OpenClaw 与 Hermes Agent 长程任务运行机制深度对比
 
 > 基于源码分析（2026年6月），聚焦三者如何实现长程任务（long-running tasks）的启动、执行、容错与终止。

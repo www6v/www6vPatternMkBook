@@ -1,4 +1,4 @@
-# Agent 是如何做 Plan 的：从原理到实现
+# Agent Plan：从原理到实现
 
 > "Planning is the art of choosing what to think about before you think." — 改编自 Judea Pearl, *Causality*
 

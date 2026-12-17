@@ -1,7 +1,7 @@
 #!/bin/bash
 # 发布到 GitHub Pages
-# 用法: ./publish.sh "提交信息"
-#       ./publish.sh --dry-run     # 只跑生成目录 + 构建校验，不提交不推送
+# 用法: ./mk-publish.sh "提交信息"
+#       ./mk-publish.sh --dry-run     # 只跑生成目录 + 构建校验，不提交不推送
 #
 # 流程: 生成目录 → 本地构建校验 → 提交 → 推送 master → 等待 CI 部署完成
 set -e

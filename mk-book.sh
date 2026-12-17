@@ -1,6 +1,6 @@
 #!/bin/bash
 # mdBook 启动/停止脚本
-# 用法: ./book.sh start | stop | restart | status
+# 用法: ./mk-book.sh start | stop | restart | status
 #
 # start 会等待构建完成并验证站点可访问；构建失败时打印日志尾部并以非 0 退出，
 # 不再"假装启动成功"（例如 SUMMARY.md 引用了已删除的章节）。

@@ -1,9 +1,4 @@
----
-type: docs
-title: 0.context enginering
----
-
-# 0.context enginering
+# context enginering
 
 本节收录：
 

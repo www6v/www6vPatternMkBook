@@ -15,10 +15,10 @@ Agent 工程知识库 —— 基于 [mdBook](https://rust-lang.github.io/mdBook/
 ## 快速开始
 
 ```bash
-./book.sh start     # 启动开发服务器（http://127.0.0.1:3000）
-./book.sh stop      # 停止
-./book.sh restart   # 重启
-./book.sh status    # 查看状态
+./mk-book.sh start     # 启动开发服务器（http://127.0.0.1:3000）
+./mk-book.sh stop      # 停止
+./mk-book.sh restart   # 重启
+./mk-book.sh status    # 查看状态
 ```
 
 也可以直接使用 mdBook 原生命令：
@@ -32,15 +32,15 @@ mdbook build   # 构建静态站点到 book/
 
 | 脚本 | 用途 |
 | ---- | ---- |
-| `./book.sh {start\|stop\|restart\|status}` | 本地开发服务器 |
-| `./publish.sh "提交信息"` | 一键发布：生成目录 → 构建校验 → 提交 → 推送 → 等待 CI 部署完成 |
-| `./publish.sh --dry-run` | 只做目录生成与构建校验，不提交不推送 |
-| `./deploy-check.sh status` | 查看最近几次部署记录 |
-| `./deploy-check.sh logs` | 查看最近一次失败的详细日志 |
-| `./deploy-check.sh rebuild` | 不改代码，手动重新触发一次部署 |
-| `./deploy-check.sh url` | 打印线上地址 |
+| `./mk-book.sh {start\|stop\|restart\|status}` | 本地开发服务器 |
+| `./mk-publish.sh "提交信息"` | 一键发布：生成目录 → 构建校验 → 提交 → 推送 → 等待 CI 部署完成 |
+| `./mk-publish.sh --dry-run` | 只做目录生成与构建校验，不提交不推送 |
+| `./mk-deploy-check.sh status` | 查看最近几次部署记录 |
+| `./mk-deploy-check.sh logs` | 查看最近一次失败的详细日志 |
+| `./mk-deploy-check.sh rebuild` | 不改代码，手动重新触发一次部署 |
+| `./mk-deploy-check.sh url` | 打印线上地址 |
 | `./newpage.sh "路径" "标题"` | 新建文章/章节并自动登记到目录 |
-| `mdbook-summary-tools --book . --config tools/summary-tools.toml generate` | 重新生成 `SUMMARY.md`（或 `check --diff` 校验是否过期） |
+| `./mk-summary.sh` / `./mk-summary.sh check` | 生成 `SUMMARY.md` / 校验是否过期 |
 
 线上地址：<https://www6v.github.io/www6vPatternMkBook/>
 
@@ -51,7 +51,10 @@ mdbook build   # 构建静态站点到 book/
 ```text
 .
 ├── book.toml          # 项目配置
-├── book.sh            # 启动/停止脚本
+├── mk-book.sh         # 启动/停止本地服务
+├── mk-publish.sh      # 生成目录 → 构建 → 提交 → 推送 → 等 CI
+├── mk-deploy-check.sh # 部署状态/日志/重触发
+├── mk-summary.sh      # 生成/校验 SUMMARY.md
 ├── theme/             # 自定义资源（mermaid 渲染）
 ├── tools/
 │   ├── gen_summary.py      # 旧版生成器（保留备用，勿与新版混用）

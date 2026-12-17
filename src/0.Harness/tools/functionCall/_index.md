@@ -1,16 +1,7 @@
 ---
-title: (原理|实战) [OpenAI]Function Call
-date: 2022-11-16 15:32:04
-weight: 2
-tags:
-  - Function Call
-categories: 
-  - AIGC
-  - Function Call  
+title: Function Call[OpenAI]   
 ---
 
-<p></p>
-<!-- more -->
 
 
 # Function Call
